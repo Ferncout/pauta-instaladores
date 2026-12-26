@@ -1,0 +1,13 @@
+name: Retirar a versão
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  retirar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh release delete v3.25.3 --cleanup-tag --yes -R "$GITHUB_REPOSITORY"
